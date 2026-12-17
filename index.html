@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="artifact-type" content="tool">
+    <meta name="design-style" content="aurora">
+    <title>منصة كودجي — واجب الدرس الرابع: عملية التحسين التكراري للمواقع الإلكترونية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+    <style>
+        :root {
+            color-scheme: dark;
+
+            /* Kodgy Signature Dark Theme Tokens */
+            --background: #14100d;
+            --bg-color: #14100d;
+            --surface-container-low: #1a1511;
+            --surface-container: #201a15;
+            --card-bg: #201a15;
+            --surface-container-high: #2b231c;
+
+            /* Text Tokens */
+            --on-surface: #fff8f0;
+            --text-color: #fff8f0;
+            --on-surface-variant: #bfb2a3;
+            --text-muted: #bfb2a3;
+            --text-dim: #8f8272;
+
+            /* Borders & Outlines */
+            --outline: #5a4a3b;
+            --outline-variant: #3a2f25;
+            --border-color: #3d3227;
+
+            /* Brand & Semantic Accents */
+            --primary: #e8590c;
+            --accent-color: #e8590c;
+            --accent-glow: #ffa94d;
+            --on-primary: #fffaf5;
+            --primary-container: #3d2412;
+            --on-primary-container: #ffe8d1;
+            --secondary: #d9822b;
+            --tertiary: #51cf66;
+            --positive: #51cf66;
+            --success-color: #51cf66;
+            --warning: #ffd43b;
+            --warning-color: #ffd43b;
+            --gold-accent: #ffd700;
+            --error: #ff6b6b;
+            --danger-color: #ff6b6b;
+            --on-error: #1a0606;
+            --whatsapp-green: #25d366;
+            --whatsapp-green-dark: #128c7e;
+
+            /* Translucent Surface Tints */
+            --accent-tint-xs: rgba(232, 89, 12, 0.07);
+            --accent-tint-sm: rgba(232, 89, 12, 0.16);
+            --accent-tint-md: rgba(232, 89, 12, 0.26);
+            --accent-shadow: rgba(232, 89, 12, 0.34);
+            --success-tint-xs: rgba(81, 207, 102, 0.08);
+            --success-tint-sm: rgba(81, 207, 102, 0.16);
+            --warning-tint-xs: rgba(255, 212, 59, 0.05);
+            --warning-tint-sm: rgba(255, 212, 59, 0.14);
+            --warning-border: rgba(255, 212, 59, 0.28);
+            --warning-shadow: rgba(255, 212, 59, 0.26);
+            --danger-tint-sm: rgba(255, 107, 107, 0.14);
+            --danger-border: rgba(255, 107, 107, 0.35);
+            --scrim-dark: rgba(0, 0, 0, 0.45);
+            --panel-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            --header-gradient: linear-gradient(135deg, #201a15 0%, #33241a 55%, #201a15 100%);
+            --cert-gradient: linear-gradient(145deg, #201a15 0%, #33241a 60%, #261c14 100%);
+            --whatsapp-gradient: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+
+            /* Focus */
+            --focus: #ffa94d;
+
+            /* Fonts */
+            --font-headline: 'Cairo', sans-serif;
+            --font-body: 'Cairo', sans-serif;
+            --font-label: 'IBM Plex Mono', 'Cairo', monospace;
+
+            /* Type Scale */
+            --display-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.05rem);
+            --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+            --subhead-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem);
+            --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+            --label-size: 0.78rem;
+
+            /* Spacing Scale */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2.25rem;
+            --space-2xl: 3.5rem;
+
+            /* Radii */
+            --rounded-sm: 0.5rem;
+            --rounded: 0.75rem;
+            --rounded-lg: 1rem;
+            --rounded-full: 9999px;
+
+            /* Motion */
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+            --dur-micro: 120ms;
+            --dur-short: 220ms;
+            --dur-long: 420ms;
+        }
+
+        /* Base Reset */
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { overflow-x: clip; margin: 0; padding: 0; }
+        header { position: static !important; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            font-size: var(--body-size);
+            line-height: 1.75;
+            min-height: 100vh;
+            padding-bottom: var(--space-2xl);
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--focus);
+            outline-offset: 2px;
+        }
+
+        .page-grid * { min-width: 0; }
+
+        /* Top Progress Bar */
+        .top-progress-bar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 5px;
+            background: var(--surface-container);
+            z-index: 900;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-color), var(--accent-glow), var(--success-color));
+            transition: width var(--dur-long) var(--ease-out);
+        }
+
+        /* Floating Timer */
+        .timer-box {
+            position: fixed;
+            top: var(--space-md);
+            left: var(--space-md);
+            background: var(--surface-container-high);
+            border: 1px solid var(--accent-color);
+            color: var(--on-surface);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--rounded-full);
+            font-family: var(--font-label);
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: var(--panel-shadow);
+            z-index: 850;
+            display: none;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+        .timer-box.is-visible {
+            display: inline-flex;
+        }
+        .timer-box.is-urgent {
+            border-color: var(--danger-color);
+            color: var(--danger-color);
+        }
+
+        /* Scroll To Top */
+        .scroll-top {
+            position: fixed;
+            bottom: var(--space-lg);
+            left: var(--space-lg);
+            width: 46px;
+            height: 46px;
+            border-radius: var(--rounded-full);
+            background: var(--accent-color);
+            color: var(--on-primary);
+            border: 1px solid var(--accent-glow);
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px var(--accent-shadow);
+            z-index: 840;
+            transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+        }
+        .scroll-top:hover {
+            transform: translateY(-2px);
+            background-color: var(--primary-container);
+        }
+
+        /* Toast Notification */
+        .toast-banner {
+            position: fixed;
+            top: var(--space-lg);
+            right: 50%;
+            transform: translateX(50%) translateY(-16px);
+            background: var(--surface-container-high);
+            color: var(--on-surface);
+            border: 1px solid var(--success-color);
+            padding: var(--space-sm) var(--space-lg);
+            border-radius: var(--rounded);
+            font-weight: 700;
+            font-size: 0.92rem;
+            z-index: 950;
+            opacity: 0;
+            pointer-events: none;
+            box-shadow: var(--panel-shadow);
+            transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+            max-width: min(90vw, 520px);
+            text-align: center;
+        }
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateX(50%) translateY(0);
+            pointer-events: auto;
+        }
+        .toast-banner.is-error {
+            border-color: var(--danger-color);
+            color: var(--danger-color);
+        }
+        .toast-banner.is-warning {
+            border-color: var(--warning-color);
+            color: var(--warning-color);
+        }
+
+        /* Header */
+        header {
+            background: var(--header-gradient);
+            border-bottom: 1px solid var(--border-color);
+            padding: var(--space-xl) var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+        .header-content {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-md);
+            text-align: center;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-lg);
+            flex-wrap: wrap;
+        }
+        .emblem-badge {
+            width: 130px;
+            height: 130px;
+            border-radius: var(--rounded-lg);
+            background: var(--accent-tint-sm);
+            border: 1px solid var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-glow);
+            flex-shrink: 0;
+            box-shadow: 0 6px 20px var(--accent-shadow);
+        }
+.emblem-badge svg { width: 60%; height: 60%; }
+        .emblem-badge .logo-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+        .emblem-badge.has-img { background: transparent; border: none; box-shadow: none; }
+        .brand-text h1 {
+            margin: 0 0 var(--space-xs) 0;
+            font-size: var(--display-size);
+            font-weight: 800;
+            color: var(--on-surface);
+            line-height: 1.25;
+        }
+        .brand-text p {
+            margin: 0;
+            color: var(--accent-glow);
+            font-size: var(--subhead-size);
+            font-weight: 600;
+        }
+        .header-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: var(--space-sm);
+        }
+        .badge-ib {
+            background: var(--accent-tint-sm);
+            border: 1px solid var(--border-color);
+            color: var(--on-surface);
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--rounded-full);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        /* Main Tab Navigation */
+        .tab-nav {
+            display: flex;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+            background: var(--surface-container);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded-lg);
+            padding: var(--space-sm);
+            margin-bottom: var(--space-lg);
+        }
+        .tab-nav-btn {
+            flex: 1;
+            min-width: 140px;
+            min-height: 46px;
+            padding: var(--space-sm) var(--space-md);
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: var(--rounded);
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+        }
+        .tab-nav-btn:hover {
+            background: var(--surface-container-high);
+            color: var(--on-surface);
+        }
+        .tab-nav-btn.active {
+            background: var(--accent-color);
+            color: var(--on-primary);
+            box-shadow: 0 4px 16px var(--accent-shadow);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Card & Info Blocks */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded-lg);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-lg);
+            box-shadow: var(--panel-shadow);
+        }
+        .card h2 {
+            margin: 0 0 var(--space-md) 0;
+            font-size: var(--headline-size);
+            font-weight: 800;
+            color: var(--on-surface);
+        }
+
+        .info-block {
+            background: var(--accent-tint-xs);
+            border-right: 4px solid var(--accent-color);
+            border-radius: var(--rounded-sm);
+            padding: var(--space-md) var(--space-lg);
+            margin-bottom: var(--space-md);
+        }
+        .info-block.warning {
+            background: var(--warning-tint-xs);
+            border-right-color: var(--warning-color);
+        }
+        .info-block.success {
+            background: var(--success-tint-xs);
+            border-right-color: var(--success-color);
+        }
+        .info-block.danger {
+            background: var(--danger-tint-sm);
+            border-right-color: var(--danger-color);
+        }
+
+        .instructions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+            gap: var(--space-md);
+            margin: var(--space-md) 0;
+        }
+        .inst-tile {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded);
+            padding: var(--space-md);
+        }
+        .inst-tile h3 {
+            margin: 0 0 var(--space-sm) 0;
+            color: var(--accent-glow);
+            font-size: 1.02rem;
+        }
+        .inst-tile ul {
+            margin: 0;
+            padding-right: var(--space-lg);
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+        .inst-tile li { margin-bottom: var(--space-xs); }
+
+        /* Form Inputs & Labels */
+        .field-group {
+            margin: var(--space-md) 0;
+        }
+        .field-label {
+            display: block;
+            margin-bottom: var(--space-sm);
+            font-weight: 700;
+            color: var(--on-surface);
+        }
+        .text-input {
+            width: 100%;
+            min-height: 46px;
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded-sm);
+            color: var(--on-surface);
+            font-size: 1rem;
+            transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+        }
+        .text-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px var(--accent-tint-md);
+        }
+
+        .inline-msg {
+            margin-top: var(--space-sm);
+            padding: var(--space-sm) var(--space-md);
+            border-radius: var(--rounded-sm);
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: none;
+        }
+        .inline-msg.show { display: block; }
+        .inline-msg.error {
+            background: var(--danger-tint-sm);
+            border: 1px solid var(--danger-border);
+            color: var(--danger-color);
+        }
+        .inline-msg.success {
+            background: var(--success-tint-sm);
+            border: 1px solid var(--success-color);
+            color: var(--success-color);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            min-height: 44px;
+            padding: var(--space-sm) var(--space-lg);
+            background: var(--accent-color);
+            color: var(--on-primary);
+            border: 1px solid transparent;
+            border-radius: var(--rounded);
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+        }
+        .btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px var(--accent-shadow);
+        }
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .btn-full {
+            width: 100%;
+            padding: var(--space-md);
+            font-size: 1.03rem;
+        }
+        .btn-secondary {
+            background: var(--surface-container-high);
+            border-color: var(--border-color);
+            color: var(--on-surface);
+        }
+        .btn-secondary:hover:not(:disabled) {
+            background: var(--outline);
+            box-shadow: none;
+        }
+        .btn-success {
+            background: var(--success-color);
+            color: var(--on-error);
+        }
+        .btn-success:hover:not(:disabled) {
+            box-shadow: 0 6px 18px var(--success-tint-sm);
+        }
+        .btn-warning {
+            background: var(--warning-color);
+            color: var(--on-error);
+        }
+        .btn-warning:hover:not(:disabled) {
+            box-shadow: 0 6px 18px var(--warning-shadow);
+        }
+        .btn-sm {
+            min-height: 38px;
+            padding: var(--space-xs) var(--space-md);
+            font-size: 0.85rem;
+        }
+        .btn-copy {
+            width: 100%;
+            min-height: 54px;
+            padding: var(--space-md) var(--space-lg);
+            background: var(--whatsapp-gradient);
+            color: var(--on-primary);
+            font-size: 1.05rem;
+            border-radius: var(--rounded);
+        }
+        .btn-copy:hover:not(:disabled) {
+            box-shadow: 0 8px 24px var(--success-tint-sm);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--rounded-full);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        .badge-accent {
+            background: var(--accent-tint-sm);
+            color: var(--accent-glow);
+            border: 1px solid var(--accent-color);
+        }
+        .badge-success {
+            background: var(--success-tint-sm);
+            color: var(--success-color);
+            border: 1px solid var(--success-color);
+        }
+
+        /* MCQ Area */
+        .mcq-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-md);
+        }
+        .mcq-header-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+        }
+        .mcq-dots-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: var(--space-md);
+            padding: var(--space-sm);
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded);
+        }
+        .q-dot {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--rounded-sm);
+            border: 1px solid var(--border-color);
+            background: var(--surface-container);
+            color: var(--text-muted);
+            font-family: var(--font-label);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+        }
+        .q-dot.is-current {
+            box-shadow: 0 0 0 2px var(--accent-glow);
+            color: var(--on-surface);
+            background: var(--primary-container);
+        }
+        .q-dot.is-answered {
+            background: var(--accent-color);
+            color: var(--on-primary);
+            border-color: var(--accent-color);
+        }
+        .q-dot.is-checked-ok {
+            background: var(--success-color);
+            color: var(--on-error);
+            border-color: var(--success-color);
+        }
+        .q-dot.is-checked-bad {
+            background: var(--danger-color);
+            color: var(--on-error);
+            border-color: var(--danger-color);
+        }
+
+        .question-text {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--on-surface);
+            margin-bottom: var(--space-md);
+            line-height: 1.85;
+            padding: var(--space-md);
+            background: var(--bg-color);
+            border-right: 4px solid var(--accent-color);
+            border-radius: var(--rounded-sm);
+        }
+        .options-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded);
+            padding: var(--space-sm) var(--space-md);
+            min-height: 50px;
+            cursor: pointer;
+            transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+        }
+        .option-item:hover {
+            background: var(--surface-container-high);
+            box-shadow: 0 0 0 1px var(--accent-color);
+        }
+        .option-item.is-selected {
+            background: var(--accent-tint-sm);
+            box-shadow: 0 0 0 1px var(--accent-color);
+        }
+        .option-item.correct {
+            background: var(--success-tint-sm);
+            box-shadow: 0 0 0 2px var(--success-color);
+        }
+        .option-item.wrong {
+            background: var(--danger-tint-sm);
+            box-shadow: 0 0 0 2px var(--danger-color);
+        }
+        .option-item input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-color);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .option-item label {
+            cursor: pointer;
+            width: 100%;
+            display: block;
+            line-height: 1.65;
+        }
+
+        .feedback-msg {
+            margin-top: var(--space-md);
+            padding: var(--space-md);
+            border-radius: var(--rounded);
+            font-weight: 600;
+            line-height: 1.8;
+        }
+        .feedback-msg.correct {
+            background: var(--success-tint-sm);
+            border-right: 4px solid var(--success-color);
+            color: var(--on-surface);
+        }
+        .feedback-msg.wrong {
+            background: var(--danger-tint-sm);
+            border-right: 4px solid var(--danger-color);
+            color: var(--on-surface);
+        }
+        .feedback-exp {
+            margin-top: var(--space-xs);
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.94rem;
+        }
+
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+            margin-top: var(--space-lg);
+        }
+
+        /* Essay Section */
+        .essay-questions-list {
+            background: var(--accent-tint-xs);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+        .essay-questions-list h3 {
+            color: var(--accent-glow);
+            font-size: 1.08rem;
+            margin: 0 0 var(--space-md) 0;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        .essay-question-item {
+            padding: var(--space-sm) var(--space-md);
+            background: var(--bg-color);
+            border-right: 3px solid var(--accent-color);
+            border-radius: var(--rounded-sm);
+            margin-bottom: var(--space-sm);
+            line-height: 1.8;
+            font-size: 0.96rem;
+        }
+        .essay-question-item:last-child { margin-bottom: 0; }
+        .essay-question-item .num {
+            color: var(--accent-glow);
+            font-weight: 700;
+            margin-left: var(--space-sm);
+        }
+
+        .mode-selector-box {
+            display: flex;
+            gap: var(--space-md);
+            margin: var(--space-md) 0 var(--space-lg) 0;
+            flex-wrap: wrap;
+        }
+        .mode-btn-big {
+            flex: 1;
+            min-width: 220px;
+            padding: var(--space-lg);
+            border: 2px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-color);
+            border-radius: var(--rounded-lg);
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+            text-align: center;
+        }
+        .mode-btn-big:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 0 1px var(--accent-color);
+        }
+        .mode-btn-big.active[data-mode="electronic"] {
+            border-color: var(--accent-color);
+            background: var(--accent-tint-sm);
+            color: var(--accent-glow);
+            box-shadow: 0 8px 24px var(--accent-shadow);
+        }
+        .mode-btn-big .icon-big { font-size: 2.3rem; display: block; margin-bottom: var(--space-sm); }
+        .mode-btn-big .desc { font-size: 0.84rem; opacity: 0.85; margin-top: var(--space-xs); font-weight: 400; }
+
+        .mode-content { display: none; }
+        .mode-content.active { display: block; }
+
+        .essay-each-item {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded);
+            padding: var(--space-md);
+            margin-bottom: var(--space-md);
+            transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+        }
+        .essay-each-item:focus-within {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px var(--accent-tint-sm);
+        }
+        .essay-each-item.answered {
+            border-color: var(--success-color);
+        }
+        .essay-each-header {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-sm);
+            flex-wrap: wrap;
+        }
+        .essay-each-num {
+            background: var(--accent-tint-md);
+            color: var(--accent-glow);
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--rounded-full);
+            font-weight: 700;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        .essay-each-item.answered .essay-each-num {
+            background: var(--success-tint-sm);
+            color: var(--success-color);
+        }
+        .essay-each-text {
+            font-weight: 700;
+            color: var(--gold-accent);
+            line-height: 1.8;
+            font-size: 1rem;
+            flex: 1;
+            min-width: 200px;
+        }
+        .essay-each-item textarea {
+            width: 100%;
+            min-height: 110px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded-sm);
+            padding: var(--space-sm) var(--space-md);
+            color: var(--text-color);
+            font-size: 0.96rem;
+            line-height: 1.8;
+            resize: vertical;
+            margin-top: var(--space-sm);
+        }
+        .essay-each-item textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px var(--accent-tint-sm);
+        }
+        .essay-char-hint {
+            margin-top: var(--space-xs);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+        }
+
+        
+
+
+
+
+
+        .spinner-sm {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--accent-tint-md);
+            border-radius: 50%;
+            border-top-color: var(--accent-color);
+            animation: spin 1s linear infinite;
+            margin-left: var(--space-sm);
+            vertical-align: middle;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Result & Report */
+        .score-kpis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+            gap: var(--space-md);
+            margin: var(--space-md) 0 var(--space-lg) 0;
+        }
+        .kpi-card {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded);
+            padding: var(--space-md);
+            text-align: center;
+        }
+        .kpi-label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .kpi-val {
+            font-family: var(--font-label);
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--accent-glow);
+            margin-top: var(--space-xs);
+        }
+        .kpi-card.is-success .kpi-val { color: var(--success-color); }
+        .kpi-card.is-warning .kpi-val { color: var(--warning-color); }
+
+        .report-details {
+            margin-top: var(--space-lg);
+        }
+        .report-details h3, .report-details h4 {
+            margin: var(--space-md) 0;
+        }
+        .q-item {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--rounded-sm);
+            padding: var(--space-md);
+            margin-bottom: var(--space-sm);
+            line-height: 1.75;
+        }
+        .q-num {
+            font-weight: 800;
+            color: var(--accent-glow);
+            margin-bottom: var(--space-xs);
+        }
+        .correct-ans { color: var(--success-color); font-weight: 700; }
+        .wrong-ans { color: var(--danger-color); font-weight: 700; }
+        .user-ans { color: var(--warning-color); font-weight: 600; }
+
+        .certificate-box {
+            margin-top: var(--space-xl);
+            padding: var(--space-xl) var(--space-lg);
+            border: 2px solid var(--gold-accent);
+            border-radius: var(--rounded-lg);
+            background: var(--cert-gradient);
+            text-align: center;
+            box-shadow: 0 10px 30px var(--scrim-dark);
+        }
+        .certificate-box h2 {
+            color: var(--gold-accent);
+            margin-bottom: var(--space-sm);
+        }
+        .certificate-box .student-name {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--on-surface);
+            margin: var(--space-sm) 0;
+        }
+        .certificate-box .cert-score {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--success-color);
+            margin-top: var(--space-md);
+        }
+        .whatsapp-hint {
+            margin-top: var(--space-sm);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .result-actions {
+            display: flex;
+            gap: var(--space-md);
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: var(--space-lg);
+        }
+
+        @media (max-width: 640px) {
+            header { padding: var(--space-lg) var(--space-md); }
+            .emblem-badge { width: 100px; height: 100px; }
+            .card { padding: var(--space-md); }
+            .timer-box { top: var(--space-sm); left: var(--space-sm); font-size: 0.8rem; }
+            .tab-nav-btn { min-width: 44%; font-size: 0.88rem; }
+            .mode-btn-big { min-width: 100%; padding: var(--space-md); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+<div class="timer-box" id="timer-box" aria-live="polite">⏱️ <span id="timer-display">90:00</span></div>
+<button type="button" class="scroll-top" id="scroll-top" onclick="scrollToTopPage()" aria-label="العودة إلى الأعلى">↑</button>
+<div class="toast-banner" id="toast-banner" role="status" aria-live="polite">✅ تم النسخ بنجاح!</div>
+
+<header>
+    <div class="header-content">
+        <div class="logo-section">
+            <div class="emblem-badge" aria-hidden="true">
+                <img class="logo-img" src="Logo1.PNG" alt="لوجو 1" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.parentNode.classList.remove('has-img')" onload="this.parentNode.classList.add('has-img')">
+                <svg style="display:none" xmlns="http://www.w3.org/2000/svg" width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"/>
+                    <path d="M9 21h6"/>
+                    <path d="M10 9h4"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <h1>🧠 منصة كودجي — المهندس أندرو مجدي</h1>
+                <p>واجب الدرس الرابع: عملية التحسين التكراري للمواقع الإلكترونية (الوحدة الرابعة)</p>
+            </div>
+            <div class="emblem-badge" aria-hidden="true">
+                <img class="logo-img" src="Logo2.PNG" alt="لوجو 2" onerror="this.style.display='none';this.nextElementSibling.style.display='block';this.parentNode.classList.remove('has-img')" onload="this.parentNode.classList.add('has-img')">
+                <svg style="display:none" xmlns="http://www.w3.org/2000/svg" width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="14" rx="2"/>
+                    <path d="M7 8h10"/>
+                    <path d="M7 12h4"/>
+                    <rect x="13" y="11" width="4" height="4" rx="1"/>
+                    <path d="M8 21h8"/>
+                    <path d="M12 18v3"/>
+                </svg>
+            </div>
+        </div>
+        <div class="header-badges">
+            <span class="badge-ib">🎨 الوحدة الرابعة: تصميم الويب والوسائط</span>
+            <span class="badge-ib">🔁 الدرس الرابع: التحسين التكراري</span>
+            <span class="badge-ib">🇪🇬 منهج البكالوريا المصرية</span>
+        </div>
+    </div>
+</header>
+
+<div class="container page-grid">
+    <nav class="tab-nav" id="main-tabs" aria-label="أقسام الواجب">
+        <button type="button" class="tab-nav-btn active" data-tab="instructions" onclick="switchMainTab('instructions')">📖 تعليمات</button>
+        <button type="button" class="tab-nav-btn" data-tab="mcq" onclick="switchMainTab('mcq')">📝 الاختياري (20)</button>
+        <button type="button" class="tab-nav-btn" data-tab="essay" onclick="switchMainTab('essay')">✍️ المقالي (10)</button>
+        <button type="button" class="tab-nav-btn" data-tab="result" onclick="switchMainTab('result')">🏆 النتيجة</button>
+    </nav>
+
+    <!-- تبويب 1: التعليمات -->
+    <div class="tab-content active" id="tab-instructions">
+        <section class="card">
+            <h2>📖 تعليمات الواجب وإرشادات البكالوريا</h2>
+            <div class="info-block warning">
+                <strong>📌 خريطة الدرس والمفاهيم الأساسية المغطاة في الواجب:</strong>
+                يغطي هذا الواجب التفاعلي نواتج التعلم في <strong>الدرس الرابع (الوحدة الرابعة): عملية التحسين التكراري للمواقع الإلكترونية</strong> وفق التسلسل:
+                دورة <bdi dir="ltr">PDCA</bdi> (خطّط ← نفّذ ← تحقّق ← تصرّف) ← التفكير التصميمي (التعاطف، التعريف، توليد الأفكار، النموذج الأولي، الاختبار) ← اختبار <bdi dir="ltr">A/B</bdi> ← استخدام النتائج لتبرير قرار التحسين وتحديد الخطوة التالية.
+            </div>
+
+            <div class="instructions-grid">
+                <div class="inst-tile">
+                    <h3>📝 الجزء الأول: 20 سؤال اختياري</h3>
+                    <ul>
+                        <li>أدخل اسمك الثلاثي واضغط «ابدأ الاختياري» لتفعيل العداد (90 دقيقة).</li>
+                        <li>اختر الإجابة الدقيقة واضغط <strong>🔍 تحقق</strong> للتأكد الفوري وقراءة التعليل العلمي.</li>
+                        <li>يمكنك التنقل بين الأسئلة بحرية عبر الأزرار أو شريط الأرقام العلوي.</li>
+                    </ul>
+                </div>
+                <div class="inst-tile">
+                    <h3>✍️ الجزء الثاني: 10 أسئلة مقالية</h3>
+                    <ul>
+                        <li><strong>💻 حل إلكتروني:</strong> اكتب إجابتك بأسلوبك في المربع المخصص لكل سؤال مع حفظ تلقائي مستمر، ويُصحَّح تلقائياً حسب المعنى.</li>
+                    </ul>
+                </div>
+                <div class="inst-tile">
+                    <h3>🏆 الجزء الثالث: النتيجة والواتساب</h3>
+                    <ul>
+                        <li>استعرض نسبتك النهائية وتفاصيل كل سؤال مع شهادة إتمام باسمك.</li>
+                        <li>اضغط زر النسخ الموحد لإرسال تقريرك كاملاً عبر الواتساب للمهندس أندرو مجدي.</li>
+                        <li>تُحفظ إجاباتك وتقدمك تلقائياً داخل المنصة لعدم ضياع مجهودك.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-block success">
+                <strong>🎯 نصيحة البكالوريا للإجابات المقالية:</strong>
+                اربط كل أداة بدورها: <bdi dir="ltr">PDCA</bdi> تنظّم التحسين وتُكرَّر، والتفكير التصميمي يفهم المشكلة من جانب المستخدم ويمكن الرجوع بين خطواته، واختبار <bdi dir="ltr">A/B</bdi> يحتاج فرقاً واضحاً ومقياساً محدداً قبل الاختبار وعينة كافية قبل الحكم. وتذكّر: <em>كل تغيير صغير، مقاس، ومتكرر</em>.
+            </div>
+
+            <button type="button" class="btn btn-full" onclick="switchMainTab('mcq')">🚀 ابدأ الواجب الآن</button>
+        </section>
+    </div>
+
+    <!-- تبويب 2: الاختياري -->
+    <div class="tab-content" id="tab-mcq">
+        <section class="card" id="mcq-setup">
+            <h2>📝 الجزء الأول: 20 سؤال اختياري (التحسين التكراري للمواقع الإلكترونية)</h2>
+            <p style="color:var(--text-muted); margin-top:0;">حل إلكتروني تفاعلي — اختر الإجابة الصحيحة لكل سؤال وتحقق منها فورياً مع عرض التعليل.</p>
+            <div class="field-group">
+                <label class="field-label" for="student-name-input">👤 اسمك الثلاثي:</label>
+                <input type="text" class="text-input" id="student-name-input" placeholder="اكتب اسمك الثلاثي هنا..." oninput="handleNameInput(this.value)">
+                <div class="inline-msg error" id="setup-error">⚠️ برجاء كتابة اسمك الثلاثي أولاً قبل بدء الاختياري.</div>
+            </div>
+            <button type="button" class="btn btn-full" onclick="startMcq()">🚀 ابدأ الاختياري</button>
+        </section>
+
+        <section class="card" id="mcq-container" style="display:none;">
+            <div class="mcq-header-row">
+                <h2 id="mcq-title" style="margin:0;">السؤال 1 من 20</h2>
+                <div class="mcq-header-badges">
+                    <span class="badge badge-accent" id="mcq-progress">1 من 20</span>
+                    <span class="badge badge-success" id="mcq-completion-badge">تم حل 0 من 20 (0%)</span>
+                </div>
+            </div>
+
+            <div class="mcq-dots-grid" id="mcq-dots-grid" aria-label="خريطة التنقل بين الأسئلة"></div>
+
+            <div id="mcq-area"></div>
+            <div id="mcq-feedback"></div>
+
+            <div class="nav-controls">
+                <button type="button" class="btn btn-secondary" id="prev-mcq" onclick="navigateMcq(-1)">السابق</button>
+                <button type="button" class="btn" onclick="checkMcq()">🔍 تحقق</button>
+                <button type="button" class="btn btn-secondary" id="next-mcq" onclick="navigateMcq(1)">التالي</button>
+            </div>
+
+            <button type="button" class="btn btn-success btn-full" style="margin-top:var(--space-lg);" onclick="finishMcq()">✔ إنهاء الاختياري والانتقال للمقالي</button>
+        </section>
+    </div>
+
+    <!-- تبويب 3: المقالي -->
+    <div class="tab-content" id="tab-essay">
+        <section class="card" id="essay-container">
+            <h2>✍️ الجزء الثاني: 10 أسئلة مقالية (التحسين التكراري للمواقع الإلكترونية)</h2>
+
+
+            <!-- وضع الحل الإلكتروني -->
+            <div class="mode-content active" id="mode-electronic">
+                <div class="info-block success">
+                    💡 اكتب إجابة كل سؤال في المربع المخصص له (تُحسب الإجابة مكتملة عند كتابة 10 أحرف فأكثر).
+                </div>
+                <div id="essay-electronic-items"></div>
+            </div>
+
+            <button type="button" class="btn btn-success btn-full" style="margin-top:var(--space-lg);" onclick="finishEssay()">✔ إنهاء الواجب وعرض النتيجة النهائية</button>
+        </section>
+    </div>
+
+    <!-- تبويب 4: النتيجة -->
+    <div class="tab-content" id="tab-result">
+        <section class="card" id="result-container">
+            <h2>🎉 نتيجة الواجب والتقرير الشامل</h2>
+
+            <div class="score-kpis" id="score-kpis">
+                <div class="kpi-card">
+                    <div class="kpi-label">📊 النتيجة النهائية</div>
+                    <div class="kpi-val" id="kpi-overall">0%</div>
+                </div>
+                <div class="kpi-card is-success">
+                    <div class="kpi-label">📝 الاختياري (20 سؤال)</div>
+                    <div class="kpi-val" id="kpi-mcq">0/20</div>
+                </div>
+                <div class="kpi-card is-warning">
+                    <div class="kpi-label">✍️ المقالي (10 أسئلة)</div>
+                    <div class="kpi-val" id="kpi-essay">0/10</div>
+                </div>
+            </div>
+
+            <p id="score-summary" style="color:var(--text-muted);font-size:1.05rem;line-height:1.9;"></p>
+
+            <div class="certificate-box" id="certificate">
+                <h2>📜 شهادة إتمام واجب</h2>
+                <p style="margin:0;color:var(--text-muted);">تشهد منصة كودجي التعليمية بأن الطالب/الطالبة:</p>
+                <div class="student-name" id="cert-name">طالب منصة كودجي</div>
+                <p style="margin:0;">قد أتم بنجاح واجب <strong>الدرس الرابع (الوحدة الرابعة): عملية التحسين التكراري للمواقع الإلكترونية</strong></p>
+                <div class="cert-score" id="cert-score">🌟 النتيجة النهائية: 0%</div>
+                <div id="cert-date" style="margin-top:var(--space-md);font-size:0.88rem;color:var(--text-muted);">📅 التقييم الآلي — منصة كودجي 🤖</div>
+            </div>
+
+            <div style="margin-top:var(--space-lg);">
+                <div id="send-status" style="padding:12px 14px;border-radius:12px;border:1px solid var(--border-color);background:var(--surface-container);font-weight:700;">⏳ جارٍ إرسال نتيجتك للمهندس أندرو...</div>
+                <button type="button" class="btn" id="send-retry" style="display:none;margin-top:10px;" onclick="sendResultToSheet(true)">🔁 إعادة محاولة الإرسال</button>
+            </div>
+
+            <div id="report-details-container" class="report-details"></div>
+
+            <div class="result-actions">
+                <button type="button" class="btn btn-secondary" id="reset-btn" onclick="handleResetAssignment(this)">🔄 إعادة الواجب من البداية</button>
+            </div>
+        </section>
+    </div>
+</div>
+
+<api-shim></api-shim>
+
+<script>
+    // ============================================================
+    // بيانات أسئلة الاختياري (20 سؤال) — الوحدة الرابعة: الدرس الرابع
+    // ============================================================
+    const mcqQuestions = [
+        {q: "ما الترتيب الصحيح للخطوات الأربع في دورة PDCA؟", opts: ["خطّط ← نفّذ ← تحقّق ← تصرّف", "نفّذ ← خطّط ← تصرّف ← تحقّق", "تحقّق ← خطّط ← نفّذ ← تصرّف", "تصرّف ← نفّذ ← خطّط ← تحقّق"], ans: 0, exp: "دورة PDCA تكرر الخطوات: خطّط (Plan) ← نفّذ (Do) ← تحقّق (Check) ← تصرّف (Act)."},
+        {q: "ماذا يحدث في خطوة «خطّط (Plan)» من دورة PDCA؟", opts: ["تغيير تصميم الصفحة الرئيسية", "تحديد الأهداف ووضع خطة للتحسين", "قياس النتائج بعد التغيير", "اعتماد ما نجح فقط"], ans: 1, exp: "في خطوة التخطيط نحدد هدفاً واضحاً (مثل رفع نسبة إكمال التسجيل من 40% إلى 50%) ونضع خطة لتغيير مناسب."},
+        {q: "ماذا يقابل خطوة «نفّذ (Do)» في تحسين موقع إلكتروني؟", opts: ["قياس نسبة إكمال التسجيل", "تحديد هدف رفع نسبة الإكمال", "تنفيذ التغيير وفق الخطة، مثل تغيير تصميم الصفحة الرئيسية", "مراجعة السبب والخطة"], ans: 2, exp: "خطوة «نفّذ» هي تنفيذ التغيير وفق الخطة الموضوعة."},
+        {q: "ماذا نفعل في خطوة «تحقّق (Check)»؟", opts: ["نحدد هدفاً واضحاً", "ننفذ التغيير", "نعتمد التغيير مباشرة", "نقيس النتائج ونقيّم مستوى تحقيق الهدف مقارنة بخط الأساس والهدف"], ans: 3, exp: "خطوة «تحقّق» تقيس النتائج وتقارنها بخط الأساس والهدف لمعرفة هل نجح التغيير."},
+        {q: "ماذا نفعل في خطوة «تصرّف (Act)»؟", opts: ["نضع الهدف الأول للدورة", "نعتمد ما نجح أو نغيّر الخطة ونحدد الخطوة التالية بناءً على النتائج", "ننفذ التغيير للمرة الأولى", "نبدأ بإنشاء نموذج أولي"], ans: 1, exp: "في «تصرّف» نعتمد ما نجح أو نعدّل الخطة ونحدد الخطوة التالية بناءً على النتائج."},
+        {q: "إذا لم يحقق التغيير هدفه في خطوة «تصرّف»، فما التصرف المناسب؟", opts: ["مراجعة السبب والخطة", "اعتماد التغيير على أي حال", "إيقاف التحسين نهائياً", "حذف خطوة التحقق من الدورة"], ans: 0, exp: "إن لم يحقق التغيير الهدف نراجع السبب والخطة، وإن حققه يمكن اعتماده أو توسيعه."},
+        {q: "لماذا يُعد تحسين الموقع الإلكتروني عملية تكرارية؟", opts: ["لأن النسخة الأولى تكون دائماً خاطئة", "لأن الموقع لا يحتاج إلى قياس النتائج", "للتعلم من النتائج بدلاً من افتراض أن النسخة الأولى ستكون مثالية", "لأن التحسين يتم مرة واحدة فقط"], ans: 2, exp: "التحسين التكراري يساعد على التعلم من النتائج بدل افتراض أن النسخة الأولى مثالية."},
+        {q: "هل تقتصر دورة PDCA على المواقع الإلكترونية؟", opts: ["نعم، فهي مصممة للمواقع فقط", "لا، تُستخدم على نطاق واسع مثل تحسين الأعمال وإدارة الجودة", "نعم، وتُستخدم في مرحلة الاختبار فقط", "لا، لكنها لا تصلح إلا للمصانع"], ans: 1, exp: "PDCA تُستخدم في مجالات مثل تحسين الأعمال وإدارة الجودة وليس فقط في المواقع."},
+        {q: "ما «التفكير التصميمي (Design Thinking)»؟", opts: ["طريقة تستخدم بيانات عددية لتحليل الموقع", "طريقة يراجع فيها الخبراء الواجهة بقواعد عملية", "طريقة لرسم مخطط الصفحة فقط", "طريقة مرنة لفهم المشكلة من منظور المستخدم وتجربة حلول ثم تحسينها"], ans: 3, exp: "التفكير التصميمي طريقة مرنة لفهم المشكلة من منظور المستخدم وتجربة حلول ثم تحسينها."},
+        {q: "ما أول خطوة في نموذج التفكير التصميمي ذي الخمس خطوات؟", opts: ["التعريف (Define)", "التعاطف (Empathize)", "النموذج الأولي (Prototype)", "الاختبار (Test)"], ans: 1, exp: "الخطوات بالترتيب: التعاطف، التعريف، توليد الأفكار، النموذج الأولي، الاختبار."},
+        {q: "ماذا نفعل في خطوة «التعريف (Define)»؟", opts: ["نختبر النموذج مع المستخدمين", "نولّد أفكاراً كثيرة", "نوضح المشكلة المراد حلها بناءً على ما استخلصناه من التعاطف", "ننشئ نموذجاً أولياً سريعاً"], ans: 2, exp: "التعريف يوضح المشكلة المراد حلها بناءً على معلومات التعاطف."},
+        {q: "ما المقصود بخطوة «توليد الأفكار (Ideate)»؟", opts: ["توليد أفكار كثيرة لحل المشكلة", "جمع ملاحظات المستخدمين على النموذج", "توضيح المشكلة فقط", "قياس نسبة التحويل"], ans: 0, exp: "في توليد الأفكار نولّد أفكاراً كثيرة لحل المشكلة المعرّفة."},
+        {q: "ما الهدف من خطوة «النموذج الأولي (Prototype)»؟", opts: ["جمع ملاحظات المستخدمين", "توضيح المشكلة", "توليد أفكار كثيرة", "إنشاء نموذج أولي بسرعة بناءً على الأفكار"], ans: 3, exp: "النموذج الأولي مسودة سريعة قابلة للاختبار تُبنى بناءً على الأفكار."},
+        {q: "ماذا نفعل في خطوة «الاختبار (Test)» في التفكير التصميمي؟", opts: ["نختار اللون النهائي", "ندع المستخدمين يجربون النموذج ثم نجمع ملاحظاتهم ونراقب ما يحدث", "نحدد الهدف الرقمي", "نوزع الزيارات عشوائياً بين نسختين"], ans: 1, exp: "في الاختبار يجرّب المستخدمون النموذج ونجمع ملاحظاتهم ونراقب ما يحدث."},
+        {q: "هل يسير التفكير التصميمي في مسار خطي صارم في اتجاه واحد؟", opts: ["نعم، لا يمكن الرجوع أبداً", "نعم، إلا في خطوة الاختبار", "لا، يمكن الرجوع بين الأنماط؛ فقد نعود بعد الاختبار إلى التعاطف أو التعريف", "لا، لكنه يبدأ دائماً من النموذج الأولي"], ans: 2, exp: "يمكن الرجوع بين الأنماط، فالتحسين يسير ذهاباً وإياباً لا في اتجاه واحد."},
+        {q: "ما «اختبار A/B»؟", opts: ["تجربة تقارن نسختين A وB وفق مقياس محدد مسبقاً", "مراجعة الخبراء للواجهة", "مقابلة مع المستخدمين", "طريقة لرسم مخطط هيكلي"], ans: 0, exp: "اختبار A/B تجربة تقارن نسختين وفق مقياس محدد مسبقاً، ويوزَّع المستخدمون بينهما بطريقة عشوائية قدر الإمكان."},
+        {q: "عند اختبار A/B لعزل أثر تغيير واحد، ماذا يُفضَّل في الفرق بين النسختين؟", opts: ["أن تتغير عدة عناصر معاً", "أن نستخدم نسخة واحدة فقط", "أن تكون العينة صغيرة جداً", "أن يكون الفرق بينهما واضحاً ومحدداً"], ans: 3, exp: "إذا كان الهدف معرفة أثر فرق واحد بعينه فيجب أن يكون الفرق بين النسختين واضحاً ومحدداً."},
+        {q: "ماذا يقيس اختبار A/B إذا تغيّرت عدة عناصر معاً بين النسختين؟", opts: ["أثر كل عنصر منفرداً بدقة", "أثر الحزمة كلها دون تحديد أثر كل عنصر منفرداً", "لا يقيس شيئاً", "عدد الزيارات فقط"], ans: 1, exp: "اختبار حزمة تغييرات يقيس أثر الحزمة ولا يكشف أثر كل عنصر منفرداً."},
+        {q: "ماذا يجب فعله قبل اختبار A/B وعند الحكم على نتيجته؟", opts: ["الحكم بعد أول نقرة", "تغيير المقياس أثناء الاختبار", "تحديد المقياس وخطة التحليل قبل الاختبار وجمع عينة كافية قبل الحكم", "إيقاف الاختبار فور ظهور فارق صغير"], ans: 2, exp: "نحدد المقياس وخطة التحليل قبل الاختبار، ثم نجمع عينة كافية قبل الحكم."},
+        {q: "مقارنة زر شراء أحمر بزر شراء أزرق لمعرفة أيهما يحصل على نقرات أكثر مثال على:", opts: ["دورة PDCA كاملة بلا اختبار", "التقييم الإرشادي", "اختبار A/B", "المقابلات"], ans: 2, exp: "هذا مثال مباشر على اختبار A/B: نسختان A وB ومقياس محدد هو عدد النقرات."}
+    ];
+
+    // ============================================================
+    // بيانات الأسئلة المقالية (10 أسئلة) — الوحدة الرابعة: الدرس الرابع
+    // ============================================================
+    const essayQuestions = [
+        { q: "اشرح لماذا يحسّن فريق موقع إلكتروني عمله عبر دورات PDCA متكررة بدلاً من محاولة بناء موقع مثالي دفعة واحدة. (راجع: قياس النتائج والتصرف بناءً عليها)" },
+        { q: "اذكر الخطوات الأربع لدورة PDCA مع توضيح ما يحدث في كل خطوة، وأعطِ مثالاً من تحسين موقع إلكتروني." },
+        { q: "عرّف «التحسين التكراري» وبيّن لماذا يساعد على التعلم من النتائج بدلاً من افتراض أن النسخة الأولى نهائية." },
+        { q: "عرّف «التفكير التصميمي» واذكر خطواته الخمس مع توضيح المقصود بكل خطوة." },
+        { q: "وضّح كيف يسير التفكير التصميمي ذهاباً وإياباً وليس في اتجاه واحد، مع مثال لعودة الفريق إلى خطوة سابقة بعد الاختبار." },
+        { q: "اشرح «اختبار A/B»: تعريفه، ومثالاً عليه، وكيف يُوزَّع المستخدمون بين النسختين." },
+        { q: "لماذا يُفضَّل أن يكون الفرق بين النسختين واضحاً ومحدداً في اختبار A/B؟ وماذا يحدث عند تغيير عدة عناصر معاً؟" },
+        { q: "ما الذي يجب تحديده قبل بدء اختبار A/B؟ ولماذا يلزم جمع عينة كافية قبل الحكم على النتيجة؟" },
+        { q: "فكّر كمهندس: ناديك المدرسي يدير صفحة ويب لفعاليته السنوية لكن عدداً قليلاً من الطلاب يسجلون منها. طبّق دورة PDCA في جولة واحدة: خط الأساس، وهدف رقمي لتغيير واحد، ثم التنفيذ والتحقق والتصرف." },
+        { q: "تطبيق هندسي: متجر إلكتروني يلاحظ أن نسبة النقر على زر الشراء منخفضة. صف اختبار A/B يقارن فرقاً واضحاً بين نسختين، وحدد المقياس وطريقة توزيع الزيارات، ثم اشرح كيف تستخدم نتائجه في دورة PDCA." }
+    ];
+
+    // ============================================================
+    // متغيرات الحالة
+    // ============================================================
+    let studentName = '';
+    let currentMcqIndex = 0;
+    let mcqAnswers = new Array(mcqQuestions.length).fill(null);
+    let mcqChecked = new Array(mcqQuestions.length).fill(false);
+    let essayElectronicAnswers = new Array(essayQuestions.length).fill('');
+    let mcqFinished = false;
+    let essayFinished = false;
+    let mcqTimer = null;
+    let timeLeft = 5400;
+    let quizStarted = false;
+    let toastTimer = null;
+
+    // ============================================================
+    // أدوات المساعدة والإشعارات المدمجة (بدون alert / confirm)
+    // ============================================================
+    function showToast(message, variant) {
+        const toast = document.getElementById('toast-banner');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.className = 'toast-banner show';
+        if (variant === 'error') toast.classList.add('is-error');
+        else if (variant === 'warning') toast.classList.add('is-warning');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function() {
+            toast.classList.remove('show');
+        }, 3800);
+    }
+
+    function setInlineMessage(id, text, type) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (!text) {
+            el.className = 'inline-msg';
+            el.textContent = '';
+            return;
+        }
+        el.textContent = text;
+        el.className = `inline-msg show ${type || 'error'}`;
+    }
+
+    function scrollToTopPage() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ============================================================
+    // حفظ واستعادة الحالة عبر notebookAppApi
+    // ============================================================
+    async function persistState() {
+        if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+        try {
+            const payload = {
+                studentName: studentName,
+                currentMcqIndex: currentMcqIndex,
+                mcqAnswers: mcqAnswers,
+                mcqChecked: mcqChecked,
+                essayElectronicAnswers: essayElectronicAnswers,
+                mcqFinished: mcqFinished,
+                essayFinished: essayFinished,
+                timeLeft: timeLeft,
+                quizStarted: quizStarted
+            };
+            await window.notebookAppApi.setAppState(payload);
+        } catch (e) {
+            // Silent fail inside sandbox if needed
+        }
+    }
+
+    async function restoreState() {
+        if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== 'function') return;
+        try {
+            const state = await window.notebookAppApi.getAppState();
+            if (!state || typeof state !== 'object') return;
+
+            if (typeof state.studentName === 'string') {
+                studentName = state.studentName;
+                const nameInput = document.getElementById('student-name-input');
+                if (nameInput) nameInput.value = studentName;
+            }
+            if (Array.isArray(state.mcqAnswers) && state.mcqAnswers.length === mcqQuestions.length) {
+                mcqAnswers = state.mcqAnswers;
+            }
+            if (Array.isArray(state.mcqChecked) && state.mcqChecked.length === mcqQuestions.length) {
+                mcqChecked = state.mcqChecked;
+            }
+            if (typeof state.currentMcqIndex === 'number' && state.currentMcqIndex >= 0 && state.currentMcqIndex < mcqQuestions.length) {
+                currentMcqIndex = state.currentMcqIndex;
+            }
+            if (Array.isArray(state.essayElectronicAnswers) && state.essayElectronicAnswers.length === essayQuestions.length) {
+                essayElectronicAnswers = state.essayElectronicAnswers;
+            }
+            if (typeof state.timeLeft === 'number' && state.timeLeft > 0) {
+                timeLeft = state.timeLeft;
+            }
+            mcqFinished = Boolean(state.mcqFinished);
+            essayFinished = Boolean(state.essayFinished);
+            quizStarted = Boolean(state.quizStarted);
+
+            if (quizStarted) {
+                const setup = document.getElementById('mcq-setup');
+                const container = document.getElementById('mcq-container');
+                if (setup) setup.style.display = 'none';
+                if (container) container.style.display = 'block';
+                loadMcqQuestion(currentMcqIndex);
+                if (!mcqFinished) startTimerLoop();
+            }
+        } catch (e) {
+            // Ignore corrupted state
+        }
+    }
+
+    // ============================================================
+    // إدارة مفتاح API للمحاكاة
+    // ============================================================
+
+
+
+
+    // ============================================================
+    // التنقل والتقدم العام
+    // ============================================================
+    function switchMainTab(tab) {
+        document.querySelectorAll('.tab-content').forEach(function(el) {
+            el.classList.remove('active');
+        });
+        const targetContent = document.getElementById('tab-' + tab);
+        if (targetContent) targetContent.classList.add('active');
+
+        document.querySelectorAll('.tab-nav-btn').forEach(function(el) {
+            el.classList.remove('active');
+        });
+        const targetBtn = document.querySelector(`.tab-nav-btn[data-tab="${tab}"]`);
+        if (targetBtn) targetBtn.classList.add('active');
+
+        if (tab === 'essay') {
+            renderElectronicItems();
+        } else if (tab === 'result') {
+            showResult();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateProgress() {
+        const total = mcqQuestions.length + essayQuestions.length;
+        let mcqDone = 0;
+        mcqAnswers.forEach(function(ans) {
+            if (ans !== null && ans !== undefined) mcqDone++;
+        });
+
+        let essayDone = 0;
+        {
+            essayElectronicAnswers.forEach(function(a) {
+                if ((a || '').trim().length >= 10) essayDone++;
+            });
+        }
+
+        const totalDone = mcqDone + essayDone;
+        const pct = Math.min(100, Math.round((totalDone / total) * 100));
+        const fill = document.getElementById('progress-fill');
+        if (fill) fill.style.width = pct + '%';
+
+        const mcqPct = Math.round((mcqDone / mcqQuestions.length) * 100);
+        const compBadge = document.getElementById('mcq-completion-badge');
+        if (compBadge) compBadge.textContent = `تم حل ${mcqDone} من ${mcqQuestions.length} (${mcqPct}%)`;
+    }
+
+    // ============================================================
+    // الجزء الأول: الاختياري
+    // ============================================================
+    function handleNameInput(val) {
+        studentName = val.trim();
+        if (studentName) setInlineMessage('setup-error', '', '');
+        persistState();
+    }
+
+    function formatTime(sec) {
+        const mins = Math.floor(sec / 60);
+        const secs = sec % 60;
+        return (mins < 10 ? '0' + mins : mins) + ':' + (secs < 10 ? '0' + secs : secs);
+    }
+
+    function startTimerLoop() {
+        const timerBox = document.getElementById('timer-box');
+        const timerDisplay = document.getElementById('timer-display');
+        if (timerBox) timerBox.classList.add('is-visible');
+        if (timerDisplay) timerDisplay.textContent = formatTime(timeLeft);
+
+        if (mcqTimer) clearInterval(mcqTimer);
+        mcqTimer = setInterval(function() {
+            timeLeft--;
+            if (timerDisplay) timerDisplay.textContent = formatTime(Math.max(0, timeLeft));
+            if (timerBox && timeLeft <= 300) timerBox.classList.add('is-urgent');
+            if (timeLeft % 15 === 0) persistState();
+            if (timeLeft <= 0) {
+                clearInterval(mcqTimer);
+                showToast('⏰ انتهى وقت الاختياري! تم نقلك إلى الأسئلة المقالية.', 'warning');
+                finishMcq();
+            }
+        }, 1000);
+    }
+
+    function startMcq() {
+        const nameInput = document.getElementById('student-name-input');
+        const val = nameInput ? nameInput.value.trim() : '';
+        if (!val) {
+            setInlineMessage('setup-error', '⚠️ برجاء كتابة اسمك الثلاثي أولاً قبل بدء الاختياري.', 'error');
+            if (nameInput) nameInput.focus();
+            return;
+        }
+        setInlineMessage('setup-error', '', '');
+        studentName = val;
+        quizStarted = true;
+
+        const setup = document.getElementById('mcq-setup');
+        const container = document.getElementById('mcq-container');
+        if (setup) setup.style.display = 'none';
+        if (container) container.style.display = 'block';
+
+        startTimerLoop();
+        loadMcqQuestion(currentMcqIndex);
+        persistState();
+    }
+
+    function renderMcqDots() {
+        const grid = document.getElementById('mcq-dots-grid');
+        if (!grid) return;
+        let html = '';
+        for (let i = 0; i < mcqQuestions.length; i++) {
+            let cls = 'q-dot';
+            if (i === currentMcqIndex) cls += ' is-current';
+            if (mcqChecked[i] && mcqAnswers[i] !== null) {
+                cls += (mcqAnswers[i] === mcqQuestions[i].ans) ? ' is-checked-ok' : ' is-checked-bad';
+            } else if (mcqAnswers[i] !== null) {
+                cls += ' is-answered';
+            }
+            html += `<button type="button" class="${cls}" onclick="jumpToMcq(${i})" title="السؤال ${i + 1}">${i + 1}</button>`;
+        }
+        grid.innerHTML = html;
+    }
+
+    function jumpToMcq(index) {
+        if (index >= 0 && index < mcqQuestions.length) {
+            currentMcqIndex = index;
+            loadMcqQuestion(currentMcqIndex);
+            persistState();
+        }
+    }
+
+    function loadMcqQuestion(index) {
+        const q = mcqQuestions[index];
+        if (!q) return;
+
+        const titleEl = document.getElementById('mcq-title');
+        const progEl = document.getElementById('mcq-progress');
+        if (titleEl) titleEl.textContent = `السؤال ${index + 1} من ${mcqQuestions.length}`;
+        if (progEl) progEl.textContent = `${index + 1} من ${mcqQuestions.length}`;
+
+        const area = document.getElementById('mcq-area');
+        if (area) {
+            let html = `<div class="question-text">${q.q}</div>`;
+            html += `<ul class="options-list">`;
+            q.opts.forEach(function(opt, oi) {
+                const isSelected = mcqAnswers[index] === oi;
+                const checked = isSelected ? 'checked' : '';
+                let itemClass = 'option-item' + (isSelected ? ' is-selected' : '');
+                if (mcqChecked[index]) {
+                    if (oi === q.ans) itemClass += ' correct';
+                    else if (isSelected && oi !== q.ans) itemClass += ' wrong';
+                }
+                html += `
+                    <li class="${itemClass}" onclick="selectMcqOption(${index}, ${oi})" id="mcq-opt-${index}-${oi}">
+                        <input type="radio" name="mcq-${index}" id="mcq-radio-${index}-${oi}" value="${oi}" ${checked} onchange="selectMcqOption(${index}, ${oi})">
+                        <label for="mcq-radio-${index}-${oi}">${opt}</label>
+                    </li>
+                `;
+            });
+            html += `</ul>`;
+            area.innerHTML = html;
+        }
+
+        if (mcqChecked[index]) {
+            renderMcqFeedback(index);
+        } else {
+            const fb = document.getElementById('mcq-feedback');
+            if (fb) fb.innerHTML = '';
+        }
+
+        const prevBtn = document.getElementById('prev-mcq');
+        const nextBtn = document.getElementById('next-mcq');
+        if (prevBtn) prevBtn.disabled = (index === 0);
+        if (nextBtn) nextBtn.disabled = (index === mcqQuestions.length - 1);
+
+        renderMcqDots();
+        updateProgress();
+    }
+
+    function selectMcqOption(qIndex, optIdx) {
+        mcqAnswers[qIndex] = optIdx;
+        mcqChecked[qIndex] = false;
+        const radio = document.getElementById(`mcq-radio-${qIndex}-${optIdx}`);
+        if (radio) radio.checked = true;
+
+        document.querySelectorAll('#mcq-area .option-item').forEach(function(item, idx) {
+            item.classList.remove('correct', 'wrong', 'is-selected');
+            if (idx === optIdx) item.classList.add('is-selected');
+        });
+
+        const fb = document.getElementById('mcq-feedback');
+        if (fb) fb.innerHTML = '';
+
+        renderMcqDots();
+        updateProgress();
+        persistState();
+    }
+
+    function renderMcqFeedback(index) {
+        const q = mcqQuestions[index];
+        const selected = mcqAnswers[index];
+        const fb = document.getElementById('mcq-feedback');
+        if (!fb || !q) return;
+
+        if (selected === null || selected === undefined) {
+            fb.innerHTML = `<div class="feedback-msg wrong">⚠️ لم تختر إجابة بعد لهذا السؤال. اختر أحد البدائل ثم اضغط تحقق.</div>`;
+            return;
+        }
+
+        const isCorrect = (q.ans === selected);
+        if (isCorrect) {
+            fb.innerHTML = `
+                <div class="feedback-msg correct">
+                    🎉 إجابة صحيحة! أحسنت.
+                    <div class="feedback-exp">💡 <strong>التفسير والتعليل:</strong> ${q.exp}</div>
+                </div>
+            `;
+        } else {
+            fb.innerHTML = `
+                <div class="feedback-msg wrong">
+                    ❌ إجابة خاطئة. الإجابة الصحيحة هي: <strong>${q.opts[q.ans]}</strong>
+                    <div class="feedback-exp">💡 <strong>التفسير والتعليل:</strong> ${q.exp}</div>
+                </div>
+            `;
+        }
+    }
+
+    function checkMcq() {
+        const q = mcqQuestions[currentMcqIndex];
+        const selected = mcqAnswers[currentMcqIndex];
+        if (selected === null || selected === undefined) {
+            renderMcqFeedback(currentMcqIndex);
+            return;
+        }
+        mcqChecked[currentMcqIndex] = true;
+        const correct = q.ans === selected;
+        document.querySelectorAll('#mcq-area .option-item').forEach(function(item, idx) {
+            item.classList.remove('correct', 'wrong');
+            if (idx === q.ans) item.classList.add('correct');
+            else if (idx === selected && !correct) item.classList.add('wrong');
+        });
+        renderMcqFeedback(currentMcqIndex);
+        renderMcqDots();
+        persistState();
+    }
+
+    function navigateMcq(delta) {
+        const newIdx = currentMcqIndex + delta;
+        if (newIdx >= 0 && newIdx < mcqQuestions.length) {
+            currentMcqIndex = newIdx;
+            loadMcqQuestion(currentMcqIndex);
+            persistState();
+        }
+    }
+
+    function finishMcq() {
+        mcqFinished = true;
+        if (mcqTimer) clearInterval(mcqTimer);
+        const timerBox = document.getElementById('timer-box');
+        if (timerBox) timerBox.classList.remove('is-visible');
+        persistState();
+        switchMainTab('essay');
+    }
+
+    // ============================================================
+    // الجزء الثاني: المقالي (إلكتروني)
+    // ============================================================
+
+    function renderElectronicItems() {
+        const container = document.getElementById('essay-electronic-items');
+        if (!container) return;
+        let html = '';
+        essayQuestions.forEach(function(q, idx) {
+            const answer = essayElectronicAnswers[idx] || '';
+            const trimmedLen = answer.trim().length;
+            const isAnswered = trimmedLen >= 10;
+            html += `
+                <div class="essay-each-item ${isAnswered ? 'answered' : ''}" id="essay-item-${idx}">
+                    <div class="essay-each-header">
+                        <span class="essay-each-num" id="essay-num-${idx}">س${idx + 1} ${isAnswered ? '✓' : ''}</span>
+                        <span class="essay-each-text">${q.q}</span>
+                    </div>
+                    <label class="field-label" for="essay-answer-${idx}" style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0;">إجابة السؤال ${idx + 1}:</label>
+                    <textarea id="essay-answer-${idx}" placeholder="اكتب إجابتك التحليلية للسؤال ${idx + 1} هنا..." oninput="updateElectronicAnswer(${idx}, this.value)">${answer}</textarea>
+                    <div class="essay-char-hint">
+                        <span id="essay-status-lbl-${idx}">${isAnswered ? '✅ إجابة مسجلة' : '✏️ بانتظار الإجابة (10 أحرف على الأقل)'}</span>
+                        <span id="essay-chars-${idx}">${trimmedLen} حرف</span>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    }
+
+    function updateElectronicAnswer(idx, value) {
+        essayElectronicAnswers[idx] = value;
+        const trimmedLen = (value || '').trim().length;
+        const isAnswered = trimmedLen >= 10;
+
+        const item = document.getElementById(`essay-item-${idx}`);
+        const num = document.getElementById(`essay-num-${idx}`);
+        const lbl = document.getElementById(`essay-status-lbl-${idx}`);
+        const chars = document.getElementById(`essay-chars-${idx}`);
+
+        if (item) item.classList.toggle('answered', isAnswered);
+        if (num) num.textContent = `س${idx + 1}${isAnswered ? ' ✓' : ''}`;
+        if (lbl) lbl.textContent = isAnswered ? '✅ إجابة مسجلة' : '✏️ بانتظار الإجابة (10 أحرف على الأقل)';
+        if (chars) chars.textContent = `${trimmedLen} حرف`;
+
+        updateProgress();
+        persistState();
+    }
+
+
+
+
+
+
+
+
+
+
+
+    // ============================================================
+    // النتيجة النهائية والشهادة ونسخ تقرير الواتساب
+    // ============================================================
+    function finishEssay() {
+        essayFinished = true;
+        persistState();
+        switchMainTab('result');
+    }
+
+    function showResult() {
+        let mcqCorrect = 0;
+        let mcqAnswered = 0;
+        mcqQuestions.forEach(function(q, idx) {
+            if (mcqAnswers[idx] !== null && mcqAnswers[idx] !== undefined) mcqAnswered++;
+            if (mcqAnswers[idx] === q.ans) mcqCorrect++;
+        });
+
+        let essayAnswered = 0;
+        let essayText = '';
+        {
+            essayElectronicAnswers.forEach(function(a) {
+                if ((a || '').trim().length >= 10) essayAnswered++;
+            });
+            essayText = essayElectronicAnswers.map(function(a, i) {
+                return `س${i + 1}: ${(a || '').trim() || 'لم يجب'}`;
+            }).join('\n\n');
+        }
+
+        const mcqPercent = Math.round((mcqCorrect / mcqQuestions.length) * 100);
+        const essayGrade = window.AES ? AES.gradeAll(essayElectronicAnswers) : null;
+        const essayScore = essayGrade ? essayGrade.total : essayAnswered;
+        window._essayGrade = essayGrade;
+        const essayPercent = Math.round((essayScore / essayQuestions.length) * 100);
+        const overall = Math.round((mcqPercent + essayPercent) / 2);
+
+        const kpiOverall = document.getElementById('kpi-overall');
+        const kpiMcq = document.getElementById('kpi-mcq');
+        const kpiEssay = document.getElementById('kpi-essay');
+        if (kpiOverall) kpiOverall.textContent = `${overall}%`;
+        if (kpiMcq) kpiMcq.textContent = `${mcqCorrect}/${mcqQuestions.length} (${mcqPercent}%)`;
+        if (kpiEssay) kpiEssay.textContent = `${essayScore.toFixed(2).replace(/\.?0+$/, '')}/${essayQuestions.length} (${essayPercent}%)`;
+
+        const summaryEl = document.getElementById('score-summary');
+        if (summaryEl) {
+            summaryEl.innerHTML = `
+                تم حل <strong>${mcqAnswered}</strong> من أصل <strong>${mcqQuestions.length}</strong> سؤال اختياري (أُجيب منها <strong>${mcqCorrect}</strong> إجابة صحيحة)،
+                وإنجاز <strong>${essayAnswered}</strong> من أصل <strong>${essayQuestions.length}</strong> سؤال مقالي (تُصحَّح تلقائياً حسب المعنى).
+            `;
+        }
+
+        let reportHTML = `<h3>📋 التقرير التفصيلي الكامل</h3>`;
+        reportHTML += `<h4 style="color:var(--accent-glow);">📝 أولاً: الأسئلة الاختيارية (${mcqQuestions.length} سؤال)</h4>`;
+
+        mcqQuestions.forEach(function(q, idx) {
+            const num = idx + 1;
+            const userAns = mcqAnswers[idx];
+            const isCorrect = userAns === q.ans;
+            const correctText = q.opts[q.ans];
+            const userText = (userAns !== null && userAns !== undefined) ? q.opts[userAns] : 'لم يجب';
+            reportHTML += `
+                <div class="q-item">
+                    <div class="q-num">س${num}: ${q.q}</div>
+                    <div>📌 الإجابة الصحيحة: <span class="correct-ans">${correctText}</span></div>
+                    <div>👤 إجابتك: <span class="${isCorrect ? 'correct-ans' : 'wrong-ans'}">${userText}</span> ${isCorrect ? '✅' : '❌'}</div>
+                    <div style="color:var(--text-muted);font-size:0.88rem;margin-top:4px;">💡 التعليل: ${q.exp}</div>
+                </div>
+            `;
+        });
+
+        const modeLabel = '💻 حل إلكتروني';
+        reportHTML += `<h4 style="color:var(--warning-color);">✍️ ثانياً: الأسئلة المقالية (${essayQuestions.length} سؤال) — ${modeLabel}</h4>`;
+
+        {
+            essayQuestions.forEach(function(q, idx) {
+                const answer = (essayElectronicAnswers[idx] || '').trim() || 'لم يجب';
+                reportHTML += `
+                    <div class="q-item">
+                        <div class="q-num">س${idx + 1}: ${q.q}</div>
+                        <div>👤 إجابتك: <span class="user-ans">${answer}</span></div>
+                    </div>
+                `;
+            });
+        }
+
+        const reportContainer = document.getElementById('report-details-container');
+        if (reportContainer) reportContainer.innerHTML = reportHTML + (essayGrade ? AES.renderReport(essayGrade) : '');
+
+        const certName = document.getElementById('cert-name');
+        const certScore = document.getElementById('cert-score');
+        const certDate = document.getElementById('cert-date');
+        if (certName) certName.textContent = studentName || 'طالب منصة كودجي';
+        if (certScore) certScore.textContent = `🌟 النتيجة النهائية: ${overall}%`;
+        if (certDate) certDate.textContent = `📅 تم التقييم آلياً بواسطة منصة كودجي 🤖 — ${new Date().toLocaleDateString('ar-EG')}`;
+
+        window._resultData = {
+            mcqCorrect: mcqCorrect,
+            mcqAnswered: mcqAnswered,
+            mcqTotal: mcqQuestions.length,
+            mcqPercent: mcqPercent,
+            essayAnswered: essayAnswered,
+            essayScore: essayScore,
+            essayTotal: essayQuestions.length,
+            essayPercent: essayPercent,
+            overall: overall,
+            ts: Date.now(),
+            essayText: essayText
+        };
+        if (window.sendResultToSheet) sendResultToSheet(false);
+    }
+
+    function copyReportToClipboard() {
+        const data = window._resultData || {};
+        const g = window._essayGrade || null;
+        const fmt = function(n) { return Number(n || 0).toFixed(2).replace(/\.?0+$/, ''); };
+        const lines = [];
+        lines.push(`مرحباً مهندس أندرو 👋`);
+        lines.push(``);
+        lines.push(`الطالب/الطالبة: ${studentName || 'طالب منصة كودجي'}`);
+        lines.push(`الدرس: الرابع (الوحدة الرابعة) — عملية التحسين التكراري للمواقع الإلكترونية`);
+        lines.push(``);
+        lines.push(`📝 *أولاً: الأسئلة الموضوعية (الاختيارية)*`);
+        lines.push(`✅ الإجابات الصحيحة: ${data.mcqCorrect || 0} من ${data.mcqTotal || 0} (${data.mcqPercent || 0}%)`);
+        lines.push(`📌 عدد الأسئلة المُجاب عنها: ${data.mcqAnswered || 0} من ${data.mcqTotal || 0}`);
+        lines.push(mcqQuestions.map(function(q, i) {
+            const a = mcqAnswers[i];
+            return `س${i + 1}${a === q.ans ? '✅' : '❌'}`;
+        }).join('  '));
+        lines.push(``);
+        lines.push(`✍️ *ثانياً: الأسئلة المقالية*`);
+        lines.push(`🎯 الدرجة: ${fmt(data.essayScore)} من ${data.essayTotal || 0} (${data.essayPercent || 0}%)`);
+        if (g && window.AES) {
+            lines.push(AES.textLines(g));
+        } else {
+            lines.push(`📌 عدد الأسئلة المُجاب عنها: ${data.essayAnswered || 0} من ${data.essayTotal || 0}`);
+        }
+        lines.push(``);
+        lines.push(`📊 *النتيجة النهائية: ${data.overall || 0}%*`);
+        lines.push(``);
+        lines.push(`تم التقييم بواسطة منصة كودجي 🤖`);
+        lines.push(`📅 ${new Date().toLocaleDateString('ar-EG')}`);
+
+        const fullReport = lines.join('\n');
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(fullReport).then(function() {
+                showToast('✅ تم نسخ التقرير إلى الحافظة! الصقه الآن في واتساب مهندس أندرو.', 'success');
+            }).catch(function() {
+                fallbackCopy(fullReport);
+            });
+        } else {
+            fallbackCopy(fullReport);
+        }
+    }
+
+    function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+            showToast('✅ تم نسخ التقرير إلى الحافظة! الصقه الآن في واتساب مهندس أندرو.', 'success');
+        } catch (e) {
+            showToast('❌ تعذر النسخ التلقائي — يرجى نسخ التقرير يدوياً.', 'error');
+        }
+        document.body.removeChild(ta);
+    }
+
+    function handleResetAssignment(btn) {
+        if (!btn) return;
+        if (btn.dataset.armed !== 'true') {
+            btn.dataset.armed = 'true';
+            btn.textContent = '⚠️ اضغط مرة أخرى لتأكيد مسح الإجابات وإعادة الواجب';
+            btn.classList.remove('btn-secondary');
+            btn.classList.add('btn-warning');
+            setTimeout(function() {
+                if (btn.dataset.armed === 'true') {
+                    btn.dataset.armed = 'false';
+                    btn.textContent = '🔄 إعادة الواجب من البداية';
+                    btn.classList.remove('btn-warning');
+                    btn.classList.add('btn-secondary');
+                }
+            }, 4500);
+            return;
+        }
+
+        btn.dataset.armed = 'false';
+        btn.textContent = '🔄 إعادة الواجب من البداية';
+        btn.classList.remove('btn-warning');
+        btn.classList.add('btn-secondary');
+
+        if (mcqTimer) clearInterval(mcqTimer);
+        currentMcqIndex = 0;
+        mcqAnswers = new Array(mcqQuestions.length).fill(null);
+        mcqChecked = new Array(mcqQuestions.length).fill(false);
+        essayElectronicAnswers = new Array(essayQuestions.length).fill('');
+        mcqFinished = false;
+        essayFinished = false;
+        timeLeft = 5400;
+        quizStarted = false;
+
+        const timerBox = document.getElementById('timer-box');
+        const setup = document.getElementById('mcq-setup');
+        const mcqContainer = document.getElementById('mcq-container');
+
+        if (timerBox) timerBox.classList.remove('is-visible', 'is-urgent');
+        if (setup) setup.style.display = 'block';
+        if (mcqContainer) mcqContainer.style.display = 'none';
+
+        renderElectronicItems();
+        updateProgress();
+        persistState();
+        switchMainTab('instructions');
+        showToast('🔄 تم إعادة تعيين الواجب بنجاح.', 'success');
+    }
+
+    // ============================================================
+    // أحداث السحب والإفلات والتمرير والتهيئة
+    // ============================================================
+
+    window.addEventListener('scroll', function() {
+        const btn = document.getElementById('scroll-top');
+        if (!btn) return;
+        btn.style.display = (window.scrollY > 360) ? 'flex' : 'none';
+    });
+
+    window.addEventListener('DOMContentLoaded', async function() {
+        renderElectronicItems();
+        await restoreState();
+        updateProgress();
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+            window.notebookAppApi.notifyAppReady();
+        }
+    });
+</script>
+<script id="send-result">
+/* ضع رابط تطبيق الويب (Apps Script) بين العلامتين بعد النشر */
+window.KODGY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbztbuAV4jlcbRHFRjAEO6CR02ZLAavzZSGrxuP-9-FcpyBB7Kviz951GNWAErbGD4F2WA/exec';
+(function () {
+  let sentKey = '';
+  const fmt = n => Number(n || 0).toFixed(2).replace(/\.?0+$/, '');
+  function status(ok, msg) {
+    const s = document.getElementById('send-status'), b = document.getElementById('send-retry');
+    if (s) { s.textContent = msg; s.style.color = ok === true ? 'var(--success-color)' : ok === false ? 'var(--danger-color)' : ''; }
+    if (b) b.style.display = ok === false ? 'inline-block' : 'none';
+  }
+  window.sendResultToSheet = async function (force) {
+    const d = window._resultData; if (!d) return;
+    const name = (typeof studentName !== 'undefined' && studentName) || 'طالب منصة كودجي';
+    const p = { n: name, u: 'الوحدة الرابعة: تصميم الويب والوسائط', l: 'الدرس الرابع: عملية التحسين التكراري للمواقع الإلكترونية', m: (d.mcqCorrect || 0) + '/' + (d.mcqTotal || 0), e: fmt(d.essayScore) + '/' + (d.essayTotal || 0), f: (d.overall || 0) + '%',
+      mcq: typeof mcqAnswers !== 'undefined' ? mcqAnswers : [], essay: typeof essayElectronicAnswers !== 'undefined' ? essayElectronicAnswers : [],
+      es: window._essayGrade ? window._essayGrade.items.map(i => i.score) : [] };
+    const key = JSON.stringify([p.n, p.m, p.e, p.f, p.mcq, p.essay]);
+    if (!force && key === sentKey) return;
+    if (!window.KODGY_ENDPOINT) { status(false, '⚠️ لم يُضبط رابط الإرسال بعد — أبلغ المهندس أندرو.'); return; }
+    status(null, '⏳ جارٍ إرسال نتيجتك للمهندس أندرو...');
+    try {
+      const body = JSON.stringify(p);
+      const r = await fetch(window.KODGY_ENDPOINT, { method: 'POST', body: body });
+      const t = await r.text(); let j;
+      try { j = JSON.parse(t); } catch (_) { throw new Error('رد غير متوقع من الخدمة (HTTP ' + r.status + ') — تأكد أن النشر "أي شخص" وأن الصلاحيات مُنحت'); }
+      if (!j.ok) throw new Error(j.error || 'فشل الإرسال');
+      sentKey = key; status(true, '✅ تم إرسال نتيجتك للمهندس أندرو تلقائياً — لا حاجة لإرسال شيء آخر.');
+    } catch (e) {
+      console.error('send error', e);
+      if (e instanceof TypeError) {
+        try { await fetch(window.KODGY_ENDPOINT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(p) }); sentKey = key; status(true, '✅ أُرسلت النتيجة (الخادم لم يؤكد الاستلام) — سيتحقق المهندس أندرو من وصولها.'); return; } catch (_) {}
+      }
+      status(false, '❌ تعذر إرسال النتيجة: ' + (e && e.message ? e.message : e) + ' — أعد المحاولة.');
+    }
+  };
+})();
+</script>
+<script id="aes-engine">
+/* ===== محرك التصحيح الآلي (AES) — المرجع: الدرس 4-4 من الكتاب المدرسي، ص 87–93 ===== */
+(function (root) {
+'use strict';
+const c = (label, w, terms) => ({ label, w, terms: terms.split('|') });
+// قاعدة المعرفة: إجابة نموذجية مأخوذة من نص الكتاب + مفاهيم موزونة (كل مفهوم له مرادفات)
+const KB = [
+ { min: 30, model: 'لأن المواقع تحتاج إلى مراجعة وتحسين بعد الاستخدام الفعلي ولا تكون النسخة الأولى مثالية فتساعد دورة PDCA على تحديد هدف وخطة ثم تنفيذ التغيير وقياس النتائج ثم اعتماد ما نجح أو تعديل الخطة وتحديد الخطوة التالية فيتعلم الفريق من النتائج بتحسين قابل للقياس ومتكرر بدل بناء موقع مثالي دفعة واحدة.', cs: [
+  c('لا توجد نسخة أولى مثالية', 2, 'نسخة اولى|مثالي|مثالية|دفعة واحدة'),
+  c('تحتاج مراجعة بعد الاستخدام الفعلي', 1, 'بعد الاستخدام|ملاحظات المستخدمين|الاستخدام الفعلي'),
+  c('تخطيط وتنفيذ التغيير', 1.5, 'خطة|تخطيط|خطط|تنفيذ|pdca'),
+  c('قياس النتائج', 2, 'قياس النتائج|تحقق|قياس|يقيس'),
+  c('التصرف: اعتماد ما نجح أو تعديل الخطة', 2, 'اعتماد ما نجح|تعديل الخطة|تصرف|الخطوة التالية'),
+  c('التعلم والتحسين المتكرر', 1.5, 'تعلم|تحسين مستمر|تدريجيا|تكرار|متكررة')] },
+ { min: 35, ordered: 1, model: 'دورة PDCA تكرر أربع خطوات هي خطط Plan أي تحديد هدف واضح ووضع خطة للتحسين ونفذ Do أي تنفيذ التغيير وفق الخطة مثل تغيير تصميم الصفحة الرئيسية وتحقق Check أي قياس النتائج وتقييم مستوى تحقيق الهدف ومقارنتها بخط الأساس وتصرف Act أي اعتماد ما نجح أو تغيير الخطة وتحديد الخطوة التالية.', cs: [
+  c('خطط: تحديد هدف وخطة', 2, 'تحديد هدف|تحديد الاهداف|وضع خطة|هدف واضح|plan'),
+  c('نفذ: تنفيذ التغيير وفق الخطة', 2, 'تنفيذ|تنفيذ التغيير|وفق الخطة|do'),
+  c('تحقق: قياس النتائج ومقارنتها بالهدف', 2, 'قياس النتائج|مقارنة بالهدف|تقييم مستوى|خط الاساس|check'),
+  c('تصرف: اعتماد أو تعديل', 2, 'اعتماد ما نجح|تغيير الخطة|الخطوة التالية|تعديل الخطة|act'),
+  c('مثال تطبيقي', 1, 'مثال|مثلا|نسبة اكمال|تصميم الصفحة')] },
+ { min: 28, model: 'التحسين التكراري هو تحسين الموقع قليلا في كل مرة عبر تكرار حلقة التخطيط والتنفيذ والتحقق والتصرف بدل افتراض أن النسخة الأولى نهائية ويساعد على التعلم من النتائج وقد يكون التغيير صغيرا أو كبيرا بحسب الهدف والدليل ويجعل القرار مبنيا على أدلة.', cs: [
+  c('تحسين قليلا في كل مرة', 2, 'قليلا في كل مرة|تدريجيا|تحسين مستمر|خطوة خطوة|صغير'),
+  c('تكرار الحلقة', 2, 'تكرار|متكرر|حلقة|دورة|يكرر'),
+  c('بدل افتراض أن النسخة الأولى نهائية', 2, 'نسخة اولى|نهائية|مثالية|افتراض'),
+  c('التعلم من النتائج', 2, 'التعلم من النتائج|يتعلم|تعلم|نتائج'),
+  c('قرار مبني على أدلة', 1, 'ادلة|بيانات|دليل|بناء على النتائج'),
+  c('حجم التغيير بحسب الهدف', .5, 'بحسب الهدف|حسب الهدف|صغيرا او كبيرا')] },
+ { min: 35, ordered: 1, model: 'التفكير التصميمي طريقة مرنة لفهم المشكلة من منظور المستخدم وتجربة حلول ثم تحسينها وله خمس خطوات هي التعاطف بفهم تجربة المستخدم واحتياجاته والتعريف بتوضيح المشكلة وتوليد الأفكار الكثيرة وإنشاء نموذج أولي بسرعة ثم الاختبار بتجربة المستخدمين للنموذج وجمع ملاحظاتهم.', cs: [
+  c('طريقة مرنة من منظور المستخدم', 1.5, 'منظور المستخدم|طريقة مرنة|فهم المشكلة|حل المشكلات'),
+  c('التعاطف', 1.5, 'التعاطف|empathize|فهم احتياجات'),
+  c('التعريف', 1.5, 'التعريف|define|توضيح المشكلة|تحديد المشكلة'),
+  c('توليد الأفكار', 1.5, 'توليد الافكار|ideate|افكار كثيرة|توليد افكار'),
+  c('النموذج الأولي', 1.5, 'النموذج الاولي|prototype|نموذج اولي'),
+  c('الاختبار', 1.5, 'الاختبار|test|تجربة المستخدمين|جمع ملاحظاتهم')] },
+ { min: 28, model: 'لا يسير التفكير التصميمي في مسار خطي صارم بل يمكن الرجوع بين الخطوات فبناء على نتائج الاختبار قد يعود الفريق إلى مرحلة التعاطف أو التعريف ثم يعدل الحل فالتحسين يسير ذهابا وإيابا وليس في اتجاه واحد.', cs: [
+  c('ليس مسارا خطيا', 2, 'خطي|اتجاه واحد|مسار صارم|ليس بالترتيب'),
+  c('يمكن الرجوع بين الخطوات', 2, 'الرجوع|العودة|يعود|ذهابا وايابا|رجوع'),
+  c('بناء على نتائج الاختبار', 1.5, 'نتائج الاختبار|بعد الاختبار|الاختبار'),
+  c('العودة للتعاطف أو التعريف', 1.5, 'التعاطف|التعريف'),
+  c('تعديل الحل/مثال', 1, 'تعديل|تحسين|مثال|مثلا|تغيير')] },
+ { min: 30, model: 'اختبار A/B تجربة تقارن نسختين A وB وفق مقياس محدد مسبقا ويوزع المستخدمون أو الزيارات بينهما بطريقة عشوائية قدر الإمكان أو وفق تصميم تجربة مناسب مثل مقارنة زر شراء أحمر بزر أزرق لمعرفة أيهما يحصل على نقرات أكثر.', cs: [
+  c('مقارنة نسختين', 2, 'نسختين|نمطين|خيارين|مقارنة'),
+  c('مقياس محدد مسبقا', 2, 'مقياس محدد|مقياس|محدد مسبقا'),
+  c('توزيع المستخدمين عشوائيا', 2, 'عشوائي|توزيع|يوزع|توزيع الزيارات'),
+  c('مثال زر الشراء', 1.5, 'زر|الوان|نقرات|زر شراء'),
+  c('لمعرفة الأفضل ببيانات', 1.5, 'ايهما افضل|ايهما|بيانات حقيقية|نتائج افضل|اكثر فعالية')] },
+ { min: 30, model: 'إذا كان هدف التجربة معرفة أثر فرق واحد بعينه فيجب أن يكون الفرق بين النسختين واضحا ومحددا حتى يمكن نسب أي اختلاف في النتيجة إلى هذا التغيير أما إذا تغيرت عدة عناصر معا فإن الاختبار يقيس أثر الحزمة كلها ولا يكشف أثر كل عنصر منفردا.', cs: [
+  c('عزل أثر تغيير واحد', 2, 'اثر تغيير واحد|فرق واحد|عزل|تغيير واحد|عنصر واحد'),
+  c('الفرق واضح ومحدد', 2, 'واضح ومحدد|واضحا ومحددا|فرق واضح|محدد'),
+  c('نسب الاختلاف إلى التغيير', 1.5, 'نسب|يرجع الى|بسبب التغيير|سبب الاختلاف|معرفة السبب'),
+  c('عدة عناصر معا تقيس أثر الحزمة', 2, 'عدة عناصر|حزمة|عدة تغييرات|تغيير عدة'),
+  c('لا يكشف أثر كل عنصر منفردا', 1.5, 'منفردا|كل عنصر|لا يكشف|لا يحدد|لا يعرف')] },
+ { min: 30, model: 'يجب تحديد المقياس وخطة التحليل قبل الاختبار ثم جمع عينة كافية قبل الحكم على النتيجة لأن الحكم المبكر على بيانات قليلة قد يكون مضللا ويجب أن يكون الفرق بين النسختين واضحا وأن يوزع المستخدمون بطريقة مناسبة.', cs: [
+  c('تحديد المقياس قبل الاختبار', 2, 'تحديد المقياس|المقياس قبل|مقياس محدد|مقياس'),
+  c('خطة التحليل', 1.5, 'خطة التحليل|خطة|تحليل'),
+  c('عينة كافية', 2, 'عينة كافية|عينة|بيانات كافية|كمية كافية'),
+  c('قبل الحكم', 1.5, 'قبل الحكم|لا نحكم|الانتظار|قبل اتخاذ القرار'),
+  c('الحكم المبكر مضلل', 1, 'مضلل|بيانات قليلة|حكم مبكر|خطا'),
+  c('توزيع المستخدمين', 1, 'توزيع|عشوائي')] },
+ { min: 40, ordered: 1, model: 'في خطط أقيس خط الأساس مثل عدد الزملاء الذين يجدون رابط التسجيل خلال خمس ثوان من عشرة وأحدد أكبر عائق واحد وأضع هدفا رقميا لتغيير واحد مثل أن يجده ثمانية من عشرة ثم أنفذ التغيير وأتحقق بقياس النتيجة ومقارنتها بخط الأساس والهدف ثم أتصرف باعتماد التغيير إذا حقق الهدف أو أراجع السبب والخطة وأكرر الحلقة دون تغيير كل شيء دفعة واحدة.', cs: [
+  c('خط الأساس', 2, 'خط الاساس|قياس قبل|رقم مقاس|نقطة البداية'),
+  c('عائق واحد/تغيير واحد', 1.5, 'عائق|تغيير واحد|مشكلة واحدة'),
+  c('هدف رقمي', 2, 'هدف|رقم|من 10|نسبة'),
+  c('تنفيذ التغيير', 1, 'ننفذ|تنفيذ|اغير|اطبق'),
+  c('التحقق بالقياس والمقارنة', 2, 'تحقق|اقيس|قياس|مقارنة'),
+  c('التصرف: اعتماد أو مراجعة', 1.5, 'اعتماد|تصرف|اراجع|مراجعة السبب|الخطة'),
+  c('تكرار الحلقة', 1, 'تكرار|اكرر|حلقة|دورة')] },
+ { min: 40, model: 'أجري اختبار A/B يقارن نسخة A بزر شراء بلون أو نص مختلف مع بقاء بقية الصفحة ثابتة فيكون الفرق واضحا ومحددا ثم أحدد المقياس مسبقا وهو نسبة النقر على زر الشراء وأوزع الزيارات بين النسختين عشوائيا وأجمع عينة كافية قبل الحكم وفي دورة PDCA تكون الخطة والتنفيذ هما الاختبار ثم أتحقق بمقارنة المقياس بين النسختين وأتصرف باعتماد النسخة الأفضل أو تعديل الخطة.', cs: [
+  c('نسختان بفرق واضح', 2, 'نسختين|فرق واضح|تغيير واحد|زر|لون|نص'),
+  c('المقياس: نسبة النقر', 2, 'نسبة النقر|المقياس|مقياس|نقرات'),
+  c('توزيع الزيارات عشوائيا', 1.5, 'توزيع|عشوائي|نقسم الزيارات|توزيع الزيارات'),
+  c('عينة كافية', 1, 'عينة كافية|عينة|فترة كافية'),
+  c('ربط بخطوة تحقق', 1.5, 'تحقق|مقارنة|نقارن'),
+  c('ربط بخطوة تصرف', 1.5, 'اعتماد|تصرف|اعتمد|تعديل الخطة|الخطوة التالية'),
+  c('ربط بخطط/نفذ', 1, 'خطط|نفذ|تخطيط|تنفيذ')] }
+];
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+// —— 1) التطبيع العربي ——
+const N = s => (s || '').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[^\u0621-\u064Aa-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+const stem = w => { if (/^[a-z0-9]+$/.test(w)) return w; let x = w.replace(/^(وال|بال|كال|فال|لل|ال)(?=.{3})/, ''); const L = x.length; return x.replace(/(ات|ون|ين|ان|ها|هم|ه|ي|ا)$/, L > 4 ? '' : '$1'); };
+const toks = t => N(t).split(' ').filter(Boolean).map(stem).map(w => smap().get(w) || w);
+const SYN = ['مستخدم:زائر,عميل,متصفح,مستفيد,مستعمل,ناس,شخص,جمهور','لان:عشان,علشان,بسبب,نظرا,حيث,اذ,لكي,كي,لاجل','تكرار:يعيد,اعاده,تكرر,ترديد,يتكرر,تكراري,متكرر,يكرر,نكرر,اكرر','تنفيذ:ننفذ,انفذ,نفذ,تطبيق,نطبق,اطبق,يطبق','قياس:نقيس,اقيس,يقيس,قيس,مقياس,قياسه,مقاييس','تحقق:نتحقق,اتحقق,نتاكد,اتاكد,تاكد','تخطيط:خطه,خطط,يخطط,نخطط,اخطط,تخطط','هدف:غرض,غايه,قصد,مستهدف','نسختين:خيارين,نمطين,نسخ,نسخه,اختيارين,نوعين','عشوائي:عشوائيا,عشوائيه','اثر:تاثير,تاثيرات,اثار','كافي:كافيه,كافيا,كاف','اختبار:تجربه,يجرب,تجريب,نجرب,نجربه,يختبر,اختباره,تجارب','ادله:دليل,براهين,اثباتات','سبب:اسباب,علل','واضح:وضوح,واضحا,واضحه','محدد:محددا,محدده,معين,معينه','دفعه:مره','مثالي:مثاليه,مثاليا,كامل,مكتمل,نهائي,نهائيه','تحسين:تطوير,تعديل,تحديث,تجويد,يطور,يعدل,نطور','سهوله:بساطه,يسر,سلاسه,سهل,اسهل,بسيط'];
+let SM = null;
+function smap() { if (SM) return SM; SM = new Map(); SYN.forEach(g => { const [k, v] = g.split(':'); const ck = stem(N(k)); v.split(',').forEach(w => SM.set(stem(N(w)), ck)); }); return SM; }
+// —— 2) المطابقة الضبابية (Levenshtein) ——
+const lev = (a, b) => { const m = a.length, n = b.length; let p = Array.from({ length: n + 1 }, (_, j) => j); for (let i = 1; i <= m; i++) { const q = [i]; for (let j = 1; j <= n; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; } return p[n]; };
+const base = (a, b) => a === b ? 1 : (Math.min(a.length, b.length) < 4 ? 0 : 1 - lev(a, b) / Math.max(a.length, b.length));
+const cp = x => x.length >= 4 && /^[وبلفك]/.test(x) ? x.slice(1) : x;
+const tsim = (a, b) => Math.max(base(a, b), base(cp(a), b), base(a, cp(b)));
+function fuzzyTerm(term, A) {
+  const T = toks(term).filter(w => w.length > 1 && !FW.has(w)); if (!T.length || !A.length) return { s: 0, pos: -1 };
+  let best = 0, pos = -1;
+  for (let i = 0; i < A.length; i++) {
+    const win = A.slice(i, i + T.length * 2 + 3);
+    const s = T.reduce((acc, t) => acc + Math.max(...win.map(w => tsim(t, w))), 0) / T.length;
+    if (s > best) { best = s; pos = i; }
+  }
+  return { s: best, pos };
+}
+// —— 3) التضمينات النصية (Text Embeddings): n-gram مجزأ إلى 1024 بعدا + TF-IDF + تشابه جيب التمام ——
+const D = 1024;
+const hsh = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return x >>> 0; };
+const grams = t => { const o = []; toks(t).forEach(w => { const s = '<' + w + '>'; for (let n = 3; n <= 4; n++) for (let i = 0; i + n <= s.length; i++) o.push(s.slice(i, i + n)); o.push('#' + w); }); return o; };
+let IDF = null;
+function idf() { if (IDF) return IDF; const df = {}; KB.forEach(k => new Set(grams(k.model)).forEach(g => df[g] = (df[g] || 0) + 1)); IDF = { df, n: KB.length }; return IDF; }
+function embed(t) {
+  const { df, n } = idf(), v = new Float64Array(D), tf = {};
+  grams(t).forEach(g => tf[g] = (tf[g] || 0) + 1);
+  for (const g in tf) { const w = (1 + Math.log(tf[g])) * Math.log((n + 1) / ((df[g] || 0) + 0.5)), h = hsh(g); v[h % D] += (hsh('s' + g) & 1 ? 1 : -1) * w; }
+  const nm = Math.sqrt(v.reduce((a, x) => a + x * x, 0)) || 1; return v.map(x => x / nm);
+}
+const cosine = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
+const FW = new Set(['في', 'من', 'على', 'الي', 'الى', 'عن', 'مع', 'ثم', 'او', 'ان', 'هو', 'هي', 'ما', 'لا', 'كل', 'التي', 'الذي', 'لان', 'حتي', 'حتى', 'كما', 'بين', 'عند', 'هذا', 'هذه'].map(N));
+// —— تصحيح إجابة واحدة ——
+function gradeOne(i, text) {
+  const kb = KB[i], raw = (text || '').trim(), A = toks(raw), words = A.length;
+  const r = { i, words, found: [], partial: [], missing: [], cov: 0, emb: 0, lq: 0, score: 0, flag: '' };
+  if (raw.length < 10) { r.missing = kb.cs.map(x => x.label); r.flag = 'لم تتم الإجابة'; return r; }
+  let got = 0, tot = 0; const hits = [];
+  kb.cs.forEach(cn => {
+    tot += cn.w; const m = cn.terms.map(t => fuzzyTerm(t, A)).reduce((a, b) => b.s > a.s ? b : a, { s: 0, pos: -1 });
+    if (m.s >= 0.72) { got += cn.w; r.found.push(cn.label); hits.push(m.pos); } else if (m.s >= 0.62) { got += cn.w / 2; r.partial.push(cn.label); } else r.missing.push(cn.label);
+  });
+  r.cov = got / tot;
+  if (kb.ordered && hits.length > 2) { let ok = 0; for (let k = 1; k < hits.length; k++) if (hits[k] >= hits[k - 1]) ok++; r.cov *= 0.85 + 0.15 * ok / (hits.length - 1); if (ok / (hits.length - 1) < .6) r.flag = 'ترتيب الخطوات غير متسلسل'; }
+  r.cos = cosine(embed(raw), embed(kb.model)); r.emb = clamp((r.cos - 0.10) / 0.34, 0, 1);
+  r.lq = clamp(words / (kb.min * 0.6), 0, 1);
+  let s = 0.60 * r.cov + 0.25 * r.emb + 0.15 * r.lq;
+  const fw = A.filter(w => FW.has(w)).length / Math.max(words, 1);
+  if (r.cov < 0.1 && r.emb < 0.4) s = 0; else if (words < 7) s = Math.min(s, 0.2); else if (r.cov < 0.3) s *= 0.5;
+  if (words >= 6 && fw < 0.03) { s *= 0.6; r.flag = r.flag || 'الإجابة أقرب لقائمة كلمات منها لشرح'; }
+  if (Math.abs(r.cov - r.emb) > 0.5 && !r.flag) r.flag = 'تباين بين نتائج الطرق — يُفضّل مراجعة المعلم';
+  r.score = Math.max(0, Math.min(1, Math.ceil(clamp(s / 0.78, 0, 1) * 4 - 0.15) / 4)) + 0; return r;
+}
+function gradeAll(arr) {
+  const items = KB.map((_, i) => gradeOne(i, arr[i]));
+  return { items, total: items.reduce((a, g) => a + g.score, 0), n: KB.length };
+}
+const pct = x => Math.round(x * 100) + '%';
+function renderReport(g) {
+  const css = '<style>.aes-c{border:1px solid var(--border-color);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--surface-container)}.aes-h{display:flex;justify-content:space-between;gap:8px;font-weight:700}.aes-bar{height:6px;border-radius:4px;background:var(--outline-variant);margin:8px 0;overflow:hidden}.aes-bar i{display:block;height:100%;background:var(--accent-color)}.aes-chip{display:inline-block;font-size:.8rem;padding:2px 9px;margin:2px;border-radius:99px}.aes-ok{background:var(--success-tint-sm);color:var(--success-color)}.aes-mid{background:var(--warning-tint-sm);color:var(--warning-color)}.aes-no{background:var(--danger-tint-sm);color:var(--danger-color)}.aes-m{color:var(--text-muted);font-size:.84rem}</style>';
+  let h = css + '<h4 style="color:var(--accent-glow);">🤖 التصحيح الآلي للأسئلة المقالية — الدرجة ' + g.total.toFixed(2).replace(/\.?0+$/, '') + ' من ' + g.n + '</h4><p class="aes-m">يعتمد على مرجع الدرس 4-4 (ص 87–93): تغطية المفاهيم (Fuzzy Matching) + تشابه المعنى (Text Embeddings) + جودة الإجابة (AES). التصحيح استرشادي ويُراجَع من المعلم. اكتب بأسلوبك — يُقيَّم المعنى لا الألفاظ الحرفية.</p>';
+  g.items.forEach(x => {
+    h += '<div class="aes-c"><div class="aes-h"><span>س' + (x.i + 1) + '</span><span>' + x.score + ' / 1</span></div><div class="aes-bar"><i style="width:' + pct(x.score) + '"></i></div>' +
+      x.found.map(l => '<span class="aes-chip aes-ok">✔ ' + l + '</span>').join('') + x.partial.map(l => '<span class="aes-chip aes-mid">◐ ' + l + '</span>').join('') + (x.missing.length ? '<div class="aes-m">💡 يمكن إضافة:</div>' : '') + x.missing.map(l => '<span class="aes-chip aes-mid">' + l + '</span>').join('') +
+      '<div class="aes-m">تغطية المفاهيم ' + pct(x.cov) + ' · تشابه المعنى ' + pct(x.emb) + ' · الاكتمال ' + pct(x.lq) + ' · ' + x.words + ' كلمة' + (x.flag ? ' · ⚠️ ' + x.flag : '') + '</div><details class="aes-m" open><summary>📖 الإجابة النموذجية من الكتاب</summary>' + KB[x.i].model + '</details></div>';
+  });
+  return h;
+}
+function textLines(g) { return g.items.map(x => 'س' + (x.i + 1) + ': ' + x.score + '/1' + (x.missing.length ? ' — ينقصه: ' + x.missing.slice(0, 3).join('، ') : ' — ممتاز')).join('\n'); }
+root.AES = { gradeAll, gradeOne, renderReport, textLines, KB, _: { N, toks, fuzzyTerm, embed, cosine } };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+</body>
+</html>
